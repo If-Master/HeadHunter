@@ -43,7 +43,6 @@ public class DynamicSoundManager {
 
     private static Sound parseSoundKey(String soundKey) {
         try {
-            // Convert "entity.pig.ambient" to "ENTITY_PIG_AMBIENT"
             String enumName = soundKey.toUpperCase().replace('.', '_');
             return Sound.valueOf(enumName);
         } catch (IllegalArgumentException e) {

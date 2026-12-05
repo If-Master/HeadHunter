@@ -120,7 +120,7 @@ mob-head-drop-chances:
   copper_golem: 13.0
   happy_ghast: 39.0
   skeleton: 0
-  wither_skeleton: 0 # This could cause the item to drop twice one with the lore other with basic minecraft stats
+  wither_skeleton: 0 # This should be removed I will check into it later
   ender_dragon: 0
   creeper: 0
   piglin: 0
@@ -128,7 +128,7 @@ mob-head-drop-chances:
   nautilus: 30.1
   parched: 10.0
   camel_husk: 1.0
-
+  sulfur_cube: 8.0
 
 #######################################################################
 # HEAD DISPLAY SETTINGS
@@ -183,15 +183,114 @@ head-sound-effects:
 #######################################################################
 
 entity-colors:
-  zombie: "§2"
-  skeleton: "§f"
-  creeper: "§a"
-  enderman: "§5"
-  wither: "§4"
-  ender_dragon: "§5"
+  # §c
+  spider: "§c"
+  cave_spider: "§c"
+  drowned: "§c"
+  vex: "§c"
+  witch: "§c"
+  breeze: "§c"
+  bogged: "§c"
+  evoker: "§c"
+  shulker: "§c"
+  silverfish: "§c"
+  stray: "§c"
+
+  # §9
+  illusioner: "§9"
+  creaking: "§9"
+  giant: "§9"
   mannequin: "§9"
-  # Auto color legend:
-  #  §4 = Boss
-  #  §c = Monster
-  #  §b = Water
-  #  §a = Others
+
+  # §4
+  blaze: "§4"
+  magma_cube: "§4"
+  warden: "§4"
+  elder_guardian: "§4"
+  wither: "§4"
+
+  # §5
+  enderman: "§5"
+  ender_dragon: "§5"
+  guardian: "§5"
+  zombified_piglin: "§5"
+  endermite: "§5"
+  phantom: "§5"
+  pillager: "§5"
+
+  # §a
+  creeper: "§a"
+  pig: "§a"
+  cow: "§a"
+  sheep: "§a"
+  chicken: "§a"
+  allay: "§a"
+  armadillo: "§a"
+  axolotl: "§a"
+  wolf: "§a"
+  cod: "§a"
+  bee: "§a"
+  fox: "§a"
+  goat: "§a"
+  cat: "§a"
+  bat: "§a"
+  camel: "§a"
+  donkey: "§a"
+  frog: "§a"
+  glow_squid: "§a"
+  horse: "§a"
+  mooshroom: "§a"
+  mule: "§a"
+  ocelot: "§a"
+  parrot: "§a"
+  pufferfish: "§a"
+  rabbit: "§a"
+  salmon: "§a"
+  skeleton_horse: "§a"
+  sniffer: "§a"
+  squid: "§a"
+  strider: "§a"
+  tadpole: "§a"
+  tropical_fish: "§a"
+  turtle: "§a"
+  wandering_trader: "§a"
+  llama: "§a"
+  trader_llama: "§a"
+  copper_golem: "§a"
+  happy_ghast: "§a"
+  sulfur_cube: "§a"
+
+  # §3
+  nautilus: "§3"
+  zombie_nautilus: "§3"
+  parched: "§3"
+  camel_husk: "§3"
+
+  # §b
+  villager: "§b"
+  iron_golem: "§b"
+  snow_golem: "§b"
+  zombie_villager: "§b"
+  zombie_horse: "§b"
+  panda: "§b"
+  dolphin: "§b"
+  polar_bear: "§b"
+
+  # §6
+  hoglin: "§6"
+  zoglin: "§6"
+  piglin_brute: "§6"
+  ravager: "§6"
+  husk: "§6"
+  vindicator: "§6"
+
+  # §2
+  slime: "§2"
+  zombie: "§2"
+
+  # §f
+  skeleton: "§f"
+  wither_skeleton: "§4"
+  ghast: "§c"
+  PIGLIN: "§3"
+

@@ -166,7 +166,7 @@ public class EntityTextureManager {
                 case COW:
                 case PIG:
                 case CHICKEN:
-                    detected = detectBiomeVariant(entity, variants);
+                    detected = detectTemperatureVariant(entity, variants);
                     break;
                 default:
                     detected = variants.get(0);
@@ -184,6 +184,31 @@ public class EntityTextureManager {
             Bukkit.getLogger().warning("[HeadHunter] Error detecting variant for " + type + ": " + e.getMessage());
             return variants.get(0);
         }
+    }
+    private static EntityHeadVariants detectTemperatureVariant(Entity entity, List<EntityHeadVariants> variants) {
+        String variantKey = null;
+
+        try {
+            if (entity instanceof Cow cow) {
+                variantKey = cow.getVariant().getKey().getKey();
+            } else if (entity instanceof Pig pig) {
+                variantKey = pig.getVariant().getKey().getKey();
+            } else if (entity instanceof Chicken chicken) {
+                variantKey = chicken.getVariant().getKey().getKey();
+            }
+        } catch (Throwable ignored) {
+        }
+
+        if (variantKey == null) {
+            return detectBiomeVariant(entity, variants);
+        }
+
+        String variantName = entity.getType().name() + "_" + variantKey.toUpperCase();
+
+        return variants.stream()
+                .filter(v -> v.name().equals(variantName))
+                .findFirst()
+                .orElseGet(() -> detectBiomeVariant(entity, variants));
     }
 
     private static EntityHeadVariants detectWolfVariant(Wolf wolf, List<EntityHeadVariants> variants) {
@@ -227,7 +252,9 @@ public class EntityTextureManager {
                 .findFirst()
                 .orElse(variants.get(0));
     }
-
+    public static List<EntityHeadVariants> getVariants(EntityType type) {
+        return ENTITY_VARIANTS.getOrDefault(type, Collections.emptyList());
+    }
     private static EntityHeadVariants detectAxolotlVariant(Axolotl axolotl, List<EntityHeadVariants> variants) {
         Axolotl.Variant axolotlVariant = axolotl.getVariant();
         String variantName = "AXOLOTL_" + axolotlVariant.name();
@@ -432,9 +459,10 @@ public class EntityTextureManager {
         return ENTITY_VARIANTS.containsKey(type);
     }
 
-    public static List<EntityHeadVariants> getVariants(EntityType type) {
+    public static List<EntityHeadVariants> getVariants2(EntityType type) {
         return ENTITY_VARIANTS.getOrDefault(type, Collections.emptyList());
     }
+
 
     public static void clearCache() {
     }

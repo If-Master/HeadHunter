@@ -922,7 +922,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
         return false;
     }
 
-    // initializers
     private void initializeCaches() {
         for (EntityType type : EntityType.values()) {
             if (type.isAlive() && mobTextures.containsKey(type)) {
@@ -940,7 +939,7 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
                     case ENDERMAN, GUARDIAN, ZOMBIFIED_PIGLIN, ENDERMITE, PHANTOM, PILLAGER -> "§5";
                     case PIG, COW, SHEEP, CHICKEN, ALLAY, ARMADILLO, AXOLOTL, WOLF, COD, BEE, FOX, GOAT , CAT, BAT, CAMEL, DONKEY, FROG, GLOW_SQUID, HORSE,
                          MOOSHROOM, MULE, OCELOT, PARROT, PUFFERFISH, RABBIT, SALMON, SKELETON_HORSE, SNIFFER, SQUID, STRIDER, TADPOLE, TROPICAL_FISH, TURTLE,
-                         WANDERING_TRADER, LLAMA, TRADER_LLAMA, COPPER_GOLEM, HAPPY_GHAST  -> "§a";
+                         WANDERING_TRADER, LLAMA, TRADER_LLAMA, COPPER_GOLEM, HAPPY_GHAST, SULFUR_CUBE  -> "§a";
                     case NAUTILUS, ZOMBIE_NAUTILUS, PARCHED, CAMEL_HUSK -> "§3";
                     case VILLAGER, IRON_GOLEM, SNOW_GOLEM, ZOMBIE_VILLAGER, ZOMBIE_HORSE, PANDA, DOLPHIN, POLAR_BEAR -> "§b";
                     case HOGLIN, ZOGLIN, PIGLIN_BRUTE, RAVAGER, HUSK, VINDICATOR  -> "§6";
@@ -953,7 +952,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
 
     }
 
-    // Getters
     public static String getDisplayName(EntityType entityType) {
         return DISPLAY_NAME_CACHE.getOrDefault(entityType, entityType.name());
     }
@@ -967,7 +965,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
         return UUID_CACHE.computeIfAbsent(key, k -> UUID.nameUUIDFromBytes(k.getBytes()));
     }
 
-    // Runnables
     public static void runAsync(Runnable task) {
         if (isFolia) {
             Bukkit.getAsyncScheduler().runNow(instance, (t) -> task.run());
@@ -998,7 +995,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
         }
     }
 
-    // Heads stuff
     private void handleMannequinDeath(LivingEntity mannequin, Player killer) {
         EntityType type = mannequin.getType();
         double chance = config.getDouble("mob-head-drop-chances." + type.name().toLowerCase(), 0);
@@ -1297,12 +1293,10 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
             return;
         }
 
-        // Try to find the entity type
         EntityType entityType = null;
         try {
             entityType = EntityType.valueOf(mobName.toUpperCase());
         } catch (IllegalArgumentException e) {
-            // Try to find it by matching against available entities
             for (EntityType type : EntityTextureManager.getKillableEntities()) {
                 if (type.name().equalsIgnoreCase(mobName)) {
                     entityType = type;
@@ -1344,12 +1338,10 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
             String mobName = args[2].toLowerCase();
             String playerName = args[3];
 
-            // Try to find the entity type
             EntityType entityType = null;
             try {
                 entityType = EntityType.valueOf(mobName.toUpperCase());
             } catch (IllegalArgumentException e) {
-                // Try to find it by matching against available entities
                 for (EntityType type2 : EntityTextureManager.getKillableEntities()) {
                     if (type2.name().equalsIgnoreCase(mobName)) {
                         entityType = type2;
@@ -1462,7 +1454,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
         }
     }
 
-    // Head queues
     private void queueHeadForPlayer(UUID playerUUID, ItemStack headItem) {
         String serializedItem = ItemSerializer.serialize(headItem);
         if (serializedItem == null) return;
@@ -1543,7 +1534,6 @@ public class MainScript extends JavaPlugin implements Listener, TabCompleter {
         });
     }
 
-    // Update Info things & Notifications
     public static void setUpdateAvailable(boolean available, String version) {
         if (instance != null) {
             instance.isUpdateAvailable = available;

@@ -385,6 +385,8 @@ public enum EntityHeadVariants {
             "ZmQ5YTkzMzM3NmRhNDRjMzM5MTMwN2NiOWY0Y2YwM2YxNmYzYTU0ZjQ5NWZkNWExMWJhZDhhMzczZjlkNTcyMCJ9fX0="),
     CAMEL_HUSK("CAMEL_HUSK", "entity.camel_husk.ambient", 
             "M2JkN2E5MmE2ZjY3Yjc1MDBkMTZjNGUxMmYyODA1OGVjMjg1OTMxMTU1NmJhMDNiZTJkMWY1ODExNzBmMmRiNiJ9fX0="),
+    SULFUR_CUBE("SULFUR_CUBE", "entity.sulfur_cube.jump",
+            "Y2E5NTcwY2QxZGM0M2MxZTgzZjM2Y2M0OTk1NjY1NTEzZGMyNDA1ZGFkMjQxZDIxMTQyNDllOGRhOTc2ZmMzZCJ9fX0="),
 
     // AH sh, yeah nah I ain't doing 3072 variants
 

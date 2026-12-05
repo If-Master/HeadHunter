@@ -1,8 +1,8 @@
 name: HeadHunter
-version: '2.1.0'
+version: '2.2.0'
 main: me.kanuunankuulaspluginhead.headHunter.MainScript
 api-version: '1.21'
-description: A plugin that drops player and mob heads when killed (1.21.6 -> 1.21.11)
+description: A plugin that drops player and mob heads when killed (1.21.6 -> 26.3)
 website: https://discord.gg/3MTD6e646G
 author: Kanuunankuula
 folia-supported: true
@@ -17,10 +17,25 @@ commands:
     description: HeadHunter main command
     usage: /hh [spawn|reload|]
     aliases: [headhunter]
+    permission: headhunter.use
 
 permissions:
   headhunter.update:
     description: Allows updaing the plugin
+    default: op
+    children:
+      hh.update: true
+
+  headhunter.use:
+    description: allows usage of the command
+    default: op
+
+  hh.update:
+    description: Allows checking for and downloading plugin updates
+    default: op
+
+  headhunter.admin:
+    description: Allows the /hh debug commands
     default: op
   headhunter.reload:
     description: Allows reloading the plugin configuration
@@ -40,3 +55,5 @@ permissions:
       headhunter.spawn: true
       headhunter.update: true
       headhunter.purchased: true
+      headhunter.admin: true
+      hh.update: true
